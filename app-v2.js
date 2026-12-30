@@ -638,8 +638,8 @@
             ` : pageItems.map(prod => `
               <div class="group bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col relative">
                 
-                <div class="relative bg-white overflow-hidden cursor-pointer shrink-0" style="aspect-ratio:1/1;" onclick="window.AQUAFLOW_APP.openProductPage('${prod.id}')">
-                  <img src="${getProductImages(prod)[0] || prod.image || ''}" alt="${prod.title}" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-3" />
+                <div class="relative bg-white overflow-hidden cursor-pointer shrink-0 border-b border-slate-100" style="aspect-ratio:1/1;" onclick="window.AQUAFLOW_APP.openProductPage('${prod.id}')">
+                  <img src="${getProductImages(prod)[0] || prod.image || ''}" alt="${prod.title}" loading="lazy" class="w-full h-full object-contain object-center block group-hover:scale-105 transition-transform duration-500" />
                   
                   <div class="absolute top-3 left-3 flex flex-col gap-1.5">
                     ${prod.badge ? `
@@ -768,14 +768,13 @@
                 `}
               </div>
             ` : `
-              <!-- Madde 5: 1023×1600 oranında, object-fit: contain, kırpmasız görsel alanı -->
-              <div class="relative bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden flex items-center justify-center group"
-                   style="width:100%; max-width:1023px; aspect-ratio:1023/1600; margin:0 auto; background:#f8fafc;">
+              <!-- Eşit 1:1 kutu, object-fit: contain ile kırpmasız ve sıkıştırmasız görsel alanı -->
+              <div class="relative bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden group"
+                   style="width:100%; max-width:640px; aspect-ratio:1/1; margin:0 auto;">
                 <img
                   src="${mainImage}"
                   alt="${prod.title}"
-                  class="w-full h-full transition-all duration-300"
-                  style="object-fit:contain; max-width:100%; max-height:100%; display:block;"
+                  class="w-full h-full object-contain object-center block transition-all duration-300"
                   onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22 fill=%22%23e2e8f0%22%3E%3Crect width=%22400%22 height=%22400%22/%3E%3Ctext y=%22200%22 x=%22200%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 font-size=%2240%22 fill=%22%2394a3b8%22%3E🚿%3C/text%3E%3C/svg%3E';"
                 />
 
@@ -803,8 +802,8 @@
             ${images.length > 1 ? `
               <div class="grid grid-cols-5 gap-3">
                 ${images.map((imgUrl, idx) => `
-                  <button onclick="window.AQUAFLOW_APP.setActiveProductImage(${idx})" class="relative aspect-square rounded-2xl overflow-hidden border-2 transition-all ${activeMediaTab === 'photos' && state.activeProductImageIndex === idx ? 'border-sky-500 ring-2 ring-sky-500/20 scale-105' : 'border-slate-200 opacity-75 hover:opacity-100'}">
-                    <img src="${imgUrl}" alt="Thumbnail ${idx + 1}" class="w-full h-full object-cover" />
+                  <button onclick="window.AQUAFLOW_APP.setActiveProductImage(${idx})" class="relative aspect-square rounded-2xl overflow-hidden bg-white border-2 transition-all ${activeMediaTab === 'photos' && state.activeProductImageIndex === idx ? 'border-sky-500 ring-2 ring-sky-500/20 scale-105' : 'border-slate-200 opacity-75 hover:opacity-100'}">
+                    <img src="${imgUrl}" alt="Thumbnail ${idx + 1}" class="w-full h-full object-contain object-center" />
                   </button>
                 `).join('')}
               </div>
@@ -1005,7 +1004,7 @@
                           <img
                             src="${it.image || 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=200&q=80'}"
                             alt="${it.title}"
-                            class="w-14 h-14 rounded-xl object-cover border border-slate-200 bg-white shrink-0"
+                            class="w-14 h-14 rounded-xl object-contain border border-slate-200 bg-white shrink-0"
                           />
                           <div class="min-w-0">
                             <h4 class="text-xs font-bold text-slate-900 truncate">${it.title}</h4>
@@ -1114,7 +1113,7 @@
                   <span class="font-bold text-slate-700 block">Sipariş Kalemleri:</span>
                   ${(res.items || []).map(it => `
                     <div class="flex items-center gap-3 p-2 bg-white rounded-xl border border-slate-100">
-                      <img src="${it.image || ''}" alt="${it.title}" class="w-10 h-10 rounded-lg object-cover bg-white border border-slate-200" />
+                      <img src="${it.image || ''}" alt="${it.title}" class="w-10 h-10 rounded-lg object-contain bg-white border border-slate-200" />
                       <div class="min-w-0 flex-1">
                         <div class="font-bold text-slate-900 truncate">${it.quantity}x ${it.title}</div>
                         ${it.variant ? `<div class="text-[10px] text-slate-500">${it.variant}</div>` : ''}
@@ -1420,7 +1419,7 @@
                 </div>
               ` : state.cart.map((item, index) => `
                 <div class="flex gap-4 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/50 relative">
-                  <img src="${item.image}" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover bg-white border border-slate-200 shrink-0" />
+                  <img src="${item.image}" alt="${item.title}" class="w-16 h-16 rounded-xl object-contain bg-white border border-slate-200 shrink-0" />
                   <div class="flex-1 min-w-0 space-y-1">
                     <div class="flex justify-between items-start gap-2">
                       <h4 class="text-xs font-bold text-slate-900 truncate leading-tight">${item.title}</h4>
@@ -2245,7 +2244,7 @@
                                     src="${it.image || 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=400&q=80'}"
                                     alt="${it.title}"
                                     onclick="window.AQUAFLOW_APP.openAdminImageModal('${it.image || ''}', '${it.title.replace(/'/g, "\\'")}')"
-                                    class="w-12 h-12 rounded-lg object-cover bg-white border border-slate-200 shrink-0 cursor-zoom-in hover:ring-2 hover:ring-sky-500 hover:scale-105 transition-all shadow-sm"
+                                    class="w-12 h-12 rounded-lg object-contain bg-white border border-slate-200 shrink-0 cursor-zoom-in hover:ring-2 hover:ring-sky-500 hover:scale-105 transition-all shadow-sm"
                                     title="Görseli büyük boyutta açmak için tıklayın"
                                   />
                                   <div class="min-w-0 flex-1">
@@ -2448,7 +2447,7 @@
                       ${analytics.topProducts.map(p => `
                         <tr class="hover:bg-slate-50 transition-colors">
                           <td class="p-4 font-bold text-slate-900 flex items-center gap-3">
-                            <img src="${p.image || ''}" alt="${p.title}" class="w-10 h-10 rounded-lg object-cover border border-slate-200 bg-white" />
+                            <img src="${p.image || ''}" alt="${p.title}" class="w-10 h-10 rounded-lg object-contain border border-slate-200 bg-white" />
                             <span class="truncate max-w-sm">${p.title}</span>
                           </td>
                           <td class="p-4 font-extrabold text-slate-800">${p.quantity} Adet</td>
@@ -2600,7 +2599,7 @@
                         src="${it.image || 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=400&q=80'}"
                         alt="${it.title}"
                         onclick="window.AQUAFLOW_APP.openAdminImageModal('${it.image}', '${it.title.replace(/'/g, "\\'")}')"
-                        class="w-11 h-11 rounded-lg object-cover bg-white border border-slate-200 cursor-zoom-in hover:scale-105 transition-all shrink-0"
+                        class="w-11 h-11 rounded-lg object-contain bg-white border border-slate-200 cursor-zoom-in hover:scale-105 transition-all shrink-0"
                         title="Görseli büyük boyutta açmak için tıklayın"
                       />
                       <div>
@@ -2706,7 +2705,7 @@
                     <div class="grid grid-cols-4 gap-2 mb-3">
                       ${state.productForm.images.map((img, idx) => `
                         <div class="relative group" onclick="event.stopPropagation()">
-                          <img src="${img.src}" alt="${img.name || 'Görsel'}" class="w-full aspect-square object-cover rounded-xl border border-slate-200" />
+                          <img src="${img.src}" alt="${img.name || 'Görsel'}" class="w-full aspect-square object-contain bg-white rounded-xl border border-slate-200" />
                           <button type="button" onclick="event.stopPropagation(); window.AQUAFLOW_APP.removeProductImage(${idx})" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold shadow">✕</button>
                         </div>
                       `).join('')}
@@ -3985,7 +3984,7 @@
       renderApp();
     },
 
-    // Bilgisayardan Çoklu Fotoğraf Seçimi & Canvas ile 1024x1540 Boyutlandırma
+    // Bilgisayardan Çoklu Fotoğraf Seçimi & Oranı Koruyarak Boyutlandırma (Kırpma / Sıkıştırma Yok)
     onProductImageSelected(files) {
       if (!files || !files.length) return;
       captureProductFormFromDom();
@@ -3995,31 +3994,24 @@
         reader.onload = ev => {
           const img = new Image();
           img.onload = () => {
-            // Hedef boyut: 1024x1540 (portrait, ~2:3 oran)
-            const TARGET_W = 1024;
-            const TARGET_H = 1540;
+            // Orijinal en-boy oranını koru, sadece çok büyükse orantılı küçült
+            const MAX_SIZE = 1200;
+            const scale = Math.min(1, MAX_SIZE / Math.max(img.width, img.height));
+            const targetW = Math.max(1, Math.round(img.width * scale));
+            const targetH = Math.max(1, Math.round(img.height * scale));
             const canvas = document.createElement('canvas');
-            canvas.width = TARGET_W;
-            canvas.height = TARGET_H;
+            canvas.width = targetW;
+            canvas.height = targetH;
             const ctx = canvas.getContext('2d');
             ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, TARGET_W, TARGET_H);
+            ctx.fillRect(0, 0, targetW, targetH);
+            ctx.drawImage(img, 0, 0, targetW, targetH);
 
-            // Cover modda: resmi kırp ve tam doldur
-            const srcRatio = img.width / img.height;
-            const dstRatio = TARGET_W / TARGET_H;
-            let sx = 0, sy = 0, sw = img.width, sh = img.height;
-            if (srcRatio > dstRatio) {
-              // Kaynak daha geniş: yatayda kırp
-              sw = img.height * dstRatio;
-              sx = (img.width - sw) / 2;
-            } else {
-              // Kaynak daha uzun: dikeyde kırp
-              sh = img.width / dstRatio;
-              sy = (img.height - sh) / 2;
+            // Sunucu medya boyut sınırına (~1.9 MB base64) takılmaması için gerekirse kaliteyi düşür
+            let compressed = canvas.toDataURL('image/jpeg', 0.85);
+            if (compressed.length > 1800000) {
+              compressed = canvas.toDataURL('image/jpeg', 0.72);
             }
-            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, TARGET_W, TARGET_H);
-            const compressed = canvas.toDataURL('image/jpeg', 0.85);
 
             if (!state.productForm.images) state.productForm.images = [];
             if (state.productForm.images.length < 8) {
